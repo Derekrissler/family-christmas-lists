@@ -15,3 +15,6 @@ OWNER-PASSWORD.txt
 node_modules/
 .wrangler/
 .DS_Store
+
+# Private owner notes
+OWNER-NOTES.md
