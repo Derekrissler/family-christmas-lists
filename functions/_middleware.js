@@ -71,8 +71,9 @@ export async function onRequest({ request, env }) {
   const url = new URL(request.url);
   const parts = url.pathname.split('/');
   try {
-    if (url.pathname === '/') return page(await env.ASSETS.fetch(new Request(new URL('/start/', url.origin), request)));
-    if (url.pathname === '/festive.css' || url.pathname === '/festive.js' || url.pathname === '/favicon.svg') return env.ASSETS.fetch(request);
+    // The start page is the only one search engines may list. Family pages and the dashboard always say noindex.
+    if (url.pathname === '/') return page(await env.ASSETS.fetch(new Request(new URL('/start/', url.origin), request)), true);
+    if (url.pathname === '/festive.css' || url.pathname === '/festive.js' || url.pathname === '/favicon.svg' || url.pathname === '/robots.txt' || url.pathname === '/sitemap.xml') return env.ASSETS.fetch(request);
     if (url.pathname === '/admin' || url.pathname === '/admin/') return page(await env.ASSETS.fetch(new Request(new URL('/admin/', url.origin), request)));
     if (url.pathname === '/api/owner/stats') return await ownerStats(request, env);
     if (url.pathname === '/api/config') return json({ needsCode: !!env.SIGNUP_CODE });
@@ -91,9 +92,9 @@ export async function onRequest({ request, env }) {
     return json({ error: 'server' }, 500);
   }
 }
-function page(res) {
+function page(res, listed) {
   const out = new Response(res.body, res);
-  out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  if (!listed) out.headers.set('X-Robots-Tag', 'noindex, nofollow');
   out.headers.set('Referrer-Policy', 'no-referrer');
   return out;
 }
