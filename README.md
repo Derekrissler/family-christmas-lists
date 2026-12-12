@@ -2,7 +2,7 @@
 
 One private page where everyone in a family keeps a wish list and everyone else marks what they've bought. Nobody can see what has been bought from their own list.
 
-This repository is the source code for a site I run. It is here to show how the project is built, not as a kit for hosting your own copy.
+This repository is here to show how the project is built. It is not a kit for hosting your own copy.
 
 ## How a family uses it
 
@@ -16,7 +16,7 @@ The person who set the family up can add or rename people, remove someone, and r
 ## How it's built
 
 - **Hosting:** Cloudflare Pages serves the pages, and a single Pages Function handles every request.
-- **Data:** one Cloudflare D1 (SQLite) database holds every family, with each row tagged by its family's key.
+- **Data:** lists are saved in Cloudflare D1 (SQLite). Each family's lists are kept separate and can only be reached through that family's link.
 - **Front end:** plain HTML, CSS and JavaScript with no framework and no build step.
 
 | File | What it is |
@@ -24,7 +24,7 @@ The person who set the family up can add or rename people, remove someone, and r
 | `public/start/index.html` | The start page with the setup form |
 | `public/index.html` | The lists app each family sees |
 | `public/festive.css`, `public/festive.js` | The Christmas look shared by the pages: string lights, snow, countdown |
-| `public/admin/index.html` | A usage page for the site owner only |
+| `public/admin/index.html` | A password-protected overview page |
 | `functions/_middleware.js` | The server: routing, sign-in, and every rule about who may see or change what |
 | `schema.sql` | The database tables |
 
@@ -35,6 +35,5 @@ The person who set the family up can add or rename people, remove someone, and r
 - You can only add to, change, or remove things on your own list.
 - A "bought" mark is always recorded under the signed-in person's name.
 - Passwords are stored salted and hashed, and repeated wrong tries lock that name for a minute.
-- The owner's usage page shows family names, member names and counts. It never shows a family's link, anyone's wishes, or who bought what.
 
-No family data, passwords or keys are in this repository.
+No lists, passwords or keys are in this repository.
