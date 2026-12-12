@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Families · Family Christmas Lists</title>
+<style>
+:root{--surface:#fffdf8;--page:#f6f3ec;--ink:#1d2a24;--mute:#5e6862;--line:#e4dfd3;--green:#1f5a41;--red:#b23a30;
+--body:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--surface:#19221e;--page:#111815;--ink:#eef0ea;--mute:#9aa59f;--line:#2a3630;--green:#7fcfa4;--red:#ef8076;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--body)}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;margin-bottom:18px}
+.sub{margin:4px 0 0;color:var(--mute)}
+.btn{padding:9px 16px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--surface);font-weight:600;font-size:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn[disabled]{opacity:.5;cursor:wait}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+
+#gate{max-width:400px;margin:12vh auto 0;padding:22px}
+#gate label{display:block;margin:16px 0 6px;font-weight:600;font-size:14px}
+#gate input{display:block;width:100%;padding:11px 12px;border:1px solid var(--mute);border-radius:8px;background:var(--page);font-size:16px}
+#gate .btn{width:100%;margin-top:14px;padding:12px}
+.err{margin:12px 0 0;font-weight:500;color:var(--red)}
+
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:last-child > td{border-bottom:0}
+.fam{display:flex;align-items:center;gap:8px;width:100%;padding:0;border:0;background:none;font-weight:600;text-align:left;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.fam:hover{color:var(--green)}
+.fam svg{flex:none;transition:transform .15s}
+.fam[aria-expanded="true"] svg{transform:rotate(90deg)}
+tr.open > td{border-bottom-color:transparent}
+td.members{padding:0 14px 16px 36px;white-space:normal}
+.members ul{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:10px;background:var(--page)}
+.members li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:9px 14px;border-bottom:1px solid var(--line)}
+.members li:last-child{border-bottom:0}
+.members .who{flex:1;min-width:120px;font-weight:600;overflow-wrap:anywhere}
+.members .org{margin-left:6px;font-weight:400;font-size:13px;color:var(--mute)}
+.members .st{font-size:14px;color:var(--mute)}
+.members .st.in{color:var(--green);font-weight:600}
+.members .w{min-width:80px;text-align:right;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.empty{margin:0;padding:22px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.fam svg{transition:none}}
+</style>
+</head>
+<body>
+<main>
+
+<form id="gate" class="card" autocomplete="off" novalidate hidden>
+  <h1>Families</h1>
+  <p class="sub">For whoever runs this site. The password is in OWNER-PASSWORD.txt in the project folder.</p>
+  <label for="pw">Owner password</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <p class="err" id="gate-err" role="alert" hidden></p>
+  <button type="submit" class="btn" id="gate-go">Open</button>
+</form>
+
+<div id="dash" hidden>
+  <div class="head">
+    <div>
+      <h1>Families</h1>
+      <p class="sub" id="stamp"></p>
+    </div>
+    <div>
+      <button type="button" class="btn ghost" id="refresh">Refresh</button>
+      <button type="button" class="btn ghost" id="lock">Lock</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="scroll"><table id="fam-table"></table></div>
+    <p class="empty" id="empty" hidden>No families have been set up yet.</p>
+  </div>
+</div>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  var DAY = 86400000, NS = 'http://www.w3.org/2000/svg', KEY = 'fcl:owner';
+  var open = new Set();   // which families are expanded, by position and name, so a refresh keeps them open
+  function $(id) { return document.getElementById(id); }
+  function h(tag, attrs) {
+    var el = document.createElement(tag), k, i, kid;
+    if (attrs) for (k in attrs) { if (k === 'text') el.textContent = attrs[k]; else if (k === 'class') el.className = attrs[k]; else el.setAttribute(k, attrs[k]); }
+    for (i = 2; i < arguments.length; i++) { kid = arguments[i]; if (kid != null) el.appendChild(kid.nodeType ? kid : document.createTextNode(String(kid))); }
+    return el;
+  }
+  function arrow() {
+    var s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+    s.setAttribute('viewBox', '0 0 12 12'); s.setAttribute('width', '12'); s.setAttribute('height', '12'); s.setAttribute('aria-hidden', 'true');
+    p.setAttribute('d', 'M4 2l4 4-4 4'); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', '1.8');
+    p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+    s.appendChild(p);
+    return s;
+  }
+  function dateOf(t) { return t ? new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
+  function ago(t, now) {
+    var d = Math.floor((now - t) / DAY);
+    return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : d < 60 ? d + ' days ago' : dateOf(t);
+  }
+  function getPw() { try { return sessionStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function setPw(v) { try { if (v) sessionStorage.setItem(KEY, v); else sessionStorage.removeItem(KEY); } catch (e) {} }
+
+  function showGate(msg) {
+    $('dash').hidden = true; $('gate').hidden = false;
+    $('gate-err').textContent = msg || ''; $('gate-err').hidden = !msg;
+    $('gate-go').disabled = false;
+    $('pw').value = ''; $('pw').focus();
+  }
+  async function load(pw, fromForm) {
+    $('refresh').disabled = true; $('gate-go').disabled = true;
+    try {
+      var res = await fetch('/api/owner/stats', { headers: { authorization: 'Bearer ' + encodeURIComponent(pw) } });
+      if (res.status === 403) { setPw(''); return showGate(fromForm ? "That password isn't right." : ''); }
+      if (res.status === 404) return showGate('The dashboard is switched off. Store ADMIN_PASSWORD for this site to turn it on.');
+      if (!res.ok) throw new Error('bad');
+      var data = await res.json();
+      setPw(pw);
+      $('gate').hidden = true; $('dash').hidden = false;
+      draw(data);
+    } catch (e) {
+      if ($('dash').hidden) showGate("Couldn't load. Check your connection and try again.");
+      else $('stamp').textContent = "Couldn't refresh. Check your connection and try again.";
+    }
+    $('refresh').disabled = false; $('gate-go').disabled = false;
+  }
+
+  function draw(d) {
+    var fams = d.families || [], now = d.now || Date.now(), table = $('fam-table');
+    $('stamp').textContent = fams.length + (fams.length === 1 ? ' family' : ' families') + '. Click a family to see its members.';
+    $('empty').hidden = fams.length > 0;
+    table.hidden = !fams.length;
+    table.replaceChildren(h('thead', null, h('tr', null,
+      h('th', { text: 'Family' }), h('th', { class: 'n', text: 'Members' }), h('th', { class: 'n', text: 'Signed in' }),
+      h('th', { class: 'n', text: 'Wishes' }), h('th', { class: 'n', text: 'Bought' }), h('th', { text: 'Last activity' }))));
+    var body = h('tbody');
+    fams.forEach(function (f, i) {
+      var id = f.createdAt + ':' + f.title, members = f.members || [], isOpen = open.has(id);
+      var signed = members.filter(function (m) { return m.signedIn; }).length;
+      var btn = h('button', { type: 'button', class: 'fam', 'aria-expanded': String(isOpen), 'aria-controls': 'm-' + i }, arrow(), f.title + ' Christmas Lists');
+      var row = h('tr', { class: isOpen ? 'open' : '' },
+        h('td', null, btn), h('td', { class: 'n', text: members.length }), h('td', { class: 'n', text: signed }),
+        h('td', { class: 'n', text: f.wishes }), h('td', { class: 'n', text: f.bought }), h('td', { text: ago(f.lastActive, now) }));
+      var list = h('ul');
+      members.forEach(function (m) {
+        list.appendChild(h('li', null,
+          h('span', { class: 'who' }, m.name, m.organizer ? h('span', { class: 'org', text: 'set this family up' }) : null),
+          h('span', { class: 'st' + (m.signedIn ? ' in' : ''), text: m.signedIn ? 'Signed in' : 'Not signed in yet' }),
+          h('span', { class: 'w', text: m.wishes + (m.wishes === 1 ? ' wish' : ' wishes') })));
+      });
+      var detail = h('tr', { id: 'm-' + i }, h('td', { class: 'members', colspan: '6' }, list));
+      detail.hidden = !isOpen;
+      btn.addEventListener('click', function () {
+        var now = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(now));
+        row.className = now ? 'open' : '';
+        detail.hidden = !now;
+        if (now) open.add(id); else open.delete(id);
+      });
+      body.appendChild(row); body.appendChild(detail);
+    });
+    table.appendChild(body);
+  }
+
+  $('gate').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var pw = $('pw').value.trim();
+    if (!pw) { $('gate-err').textContent = 'Type the owner password.'; $('gate-err').hidden = false; return; }
+    load(pw, true);
+  });
+  $('refresh').addEventListener('click', function () { load(getPw()); });
+  $('lock').addEventListener('click', function () { setPw(''); showGate(''); });
+  if (getPw()) load(getPw()); else showGate('');
+})();
+</script>
+</body>
+</html>

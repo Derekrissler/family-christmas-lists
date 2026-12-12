@@ -1,0 +1,32 @@
+/* Shared Christmas dressing for both pages: an evergreen night sky, cream paper for anything you read or type on, string lights and snow. */
+:root{--page:#0e3427;--bg:#0e3427;--card:#fffdf8;--ink:#f7f1e3;--mute:#b4cabd;--line:rgba(247,241,227,.2);--green:#9be3b9;--red:#ff7b6e;--gold:#ffd166;
+--candy:repeating-linear-gradient(135deg,#e5493d 0 9px,#fffdf8 9px 18px);color-scheme:dark}
+body{min-height:100vh;background:#0e3427 linear-gradient(180deg,#17553f 0,#0e3427 440px,#0a2a1f 100%) no-repeat}
+main{position:relative;z-index:1;padding-top:78px}
+/* Paper: tags, dialogs, cards and the open list go back to dark ink on cream. */
+.tag,.sheet,.banner,#list,.step{--bg:#f6f3ec;--card:#fffdf8;--ink:#1d2a24;--mute:#5e6862;--line:#e4dfd3;--green:#1f5a41;--red:#b23a30;color:var(--ink);color-scheme:light}
+
+.countdown{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.countdown:empty{display:none}
+
+.lights{position:absolute;top:0;left:0;z-index:2;width:100%;height:56px;overflow:hidden;pointer-events:none}
+.lights svg{display:block}
+.lights .wire{fill:none;stroke:#04130d;stroke-width:2}
+.lights .cap{fill:#04130d}
+.bulb{animation:twinkle 2.8s ease-in-out infinite;filter:drop-shadow(0 0 5px currentColor)}
+.bulb.c0{fill:#ff5a4f;color:#ff5a4f}.bulb.c1{fill:#ffd166;color:#ffd166}.bulb.c2{fill:#8ff0b5;color:#8ff0b5}.bulb.c3{fill:#6fc3ff;color:#6fc3ff}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+
+.snow{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;top:0;border-radius:50%;background:#fff;animation:fall linear infinite;will-change:transform}
+@keyframes fall{from{transform:translate3d(0,-5vh,0)}to{transform:translate3d(var(--dx,20px),105vh,0)}}
+.snow-off .snow{display:none}
+.snow-btn{position:fixed;right:14px;bottom:14px;z-index:5;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:50%;background:rgba(10,42,31,.85);color:var(--ink);cursor:pointer}
+.snow-btn:hover{border-color:var(--ink)}
+.snow-off .snow-btn{color:var(--mute)}
+
+.holly{position:absolute;top:16px;right:16px;width:44px;height:33px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 36'%3E%3Cpath d='M22 20C12 22 6 16 3 6c9-2 17 3 19 14z' fill='%231f5a41'/%3E%3Cpath d='M26 20c10 2 16-4 19-14-9-2-17 3-19 14z' fill='%232d7a57'/%3E%3Ccircle cx='21' cy='23' r='4.5' fill='%23b23a30'/%3E%3Ccircle cx='28' cy='23' r='4.5' fill='%23c8443a'/%3E%3Ccircle cx='24.5' cy='28.5' r='4.5' fill='%23a5322a'/%3E%3C/svg%3E") no-repeat center/contain}
+li:nth-child(even) .holly{transform:scaleX(-1) rotate(8deg)}
+.burst{position:fixed;z-index:30;width:8px;height:8px;margin:-4px 0 0 -4px;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){.snow,.snow-btn{display:none}.bulb{animation:none}}

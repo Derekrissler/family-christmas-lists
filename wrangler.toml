@@ -1,0 +1,13 @@
+name = "family-christmas-lists"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Leave empty to let anyone who finds the start page set up a family.
+# Put a word here to require it as an invite code on the setup form.
+SIGNUP_CODE = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "christmas-lists"
+database_id = "a828e538-72ad-48b4-add0-1cef004ba58d"

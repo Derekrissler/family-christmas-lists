@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Set up your family's Christmas lists</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{/* Colors live in festive.css. */
+--display:"Fraunces",Georgia,"Times New Roman",serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+main{max-width:620px;margin:0 auto;padding:40px 20px 64px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h1{margin:0;padding-bottom:20px;border-bottom:6px solid;border-image:var(--candy) 6;font:700 clamp(34px,7vw,50px)/1.02 var(--display);letter-spacing:-.02em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+.lead{margin:18px 0 0;color:var(--mute);font-size:16px}
+.how{margin:14px 0 0;padding-left:20px;color:var(--mute)}
+.how li{margin-top:4px}
+.step{margin-top:28px;padding:24px 22px;border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.3);border-radius:14px;background:var(--card)}
+.step h2{margin:0 0 4px;font:700 24px/1.15 var(--display);letter-spacing:-.01em}
+.step h2 b{color:var(--red)}
+.step p{margin:0;color:var(--mute)}
+label{display:block;margin:16px 0 6px;font-weight:600;font-size:14px}
+label span{font-weight:400;color:var(--mute)}
+input[type=text],input[type=password]{display:block;width:100%;padding:11px 12px;border:1px solid var(--mute);border-radius:9px;background:var(--bg);font-size:16px;line-height:1.4}
+.preview{margin-top:10px!important;font:700 22px/1.2 var(--display);color:var(--ink)!important;overflow-wrap:anywhere}
+.preview em{font-style:normal;color:var(--red)}
+.names{list-style:none;margin:14px 0 0;padding:0}
+.names li{display:flex;align-items:center;gap:10px;margin-top:8px}
+.names input[type=text]{flex:1;min-width:0}
+.names label{display:flex;align-items:center;gap:6px;flex:none;margin:0;font-weight:500;cursor:pointer}
+.names input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--green)}
+.rm{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer}
+.rm:hover{color:var(--red)}
+.rm[disabled]{visibility:hidden}
+.btn{padding:11px 18px;border:1px solid var(--ink);border-radius:9px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--green);border-color:var(--green)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--mute)}
+.btn.ghost:hover{color:var(--green);border-color:var(--green)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.big{width:100%;margin-top:26px;padding:15px 18px;font-size:16px}
+.add{margin-top:14px}
+.check{display:flex;align-items:flex-start;gap:10px;margin-top:20px;font-weight:500;cursor:pointer}
+.check input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--green)}
+.check span span{display:block}
+.err{margin:16px 0 0!important;font-weight:500;color:var(--red)!important}
+.linkrow{display:flex;gap:8px;margin-top:16px}
+.linkrow input{flex:1;min-width:0;font-size:14px}
+.linkrow .btn{flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+a.btn{display:inline-block;text-decoration:none}
+.note{margin-top:16px!important;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="/festive.css">
+</head>
+<body>
+<main>
+  <p class="countdown" data-countdown></p>
+  <h1>Family <em>Christmas</em> Lists</h1>
+
+  <form id="setup" autocomplete="off" novalidate>
+    <p class="lead">One private page where everyone in your family keeps a wish list, and everyone else can quietly mark what they've bought.</p>
+    <ul class="how">
+      <li>You get one link to send to the family. No accounts or apps to install.</li>
+      <li>Each person picks their name and makes their own password.</li>
+      <li>Nobody can see what has been bought from their own list.</li>
+    </ul>
+
+    <section class="step">
+      <h2><b>1.</b> Name your family</h2>
+      <label for="title">Family name <span>a last name works well</span></label>
+      <input id="title" type="text" maxlength="40" autocapitalize="words" placeholder="Garcia">
+      <p class="preview" id="preview"></p>
+    </section>
+
+    <section class="step">
+      <h2><b>2.</b> Who gets a list?</h2>
+      <p>Add everyone, yourself included. Use the names your family will recognize, like Mom or Grandpa Joe. Then mark which one is you.</p>
+      <ul class="names" id="names"></ul>
+      <button type="button" class="btn ghost add" id="add">Add another person</button>
+    </section>
+
+    <section class="step">
+      <h2><b>3.</b> Make your password</h2>
+      <p>This is yours alone. It keeps your own list a surprise and lets you manage the family later. Everyone else makes theirs the first time they open the link.</p>
+      <label for="pass">Password <span>at least 4 characters</span></label>
+      <input id="pass" type="password" maxlength="100" autocomplete="new-password">
+      <label for="pass2">Type it again</label>
+      <input id="pass2" type="password" maxlength="100" autocomplete="new-password">
+      <label class="check" for="keep"><input id="keep" type="checkbox" checked><span>Stay signed in on this device <span>You won't be asked for your password here again. Turn this off on a computer you share.</span></span></label>
+      <div id="code-wrap" hidden>
+        <label for="code">Invite code <span>from whoever runs this site</span></label>
+        <input id="code" type="text" maxlength="100" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </div>
+    </section>
+
+    <p class="err" id="err" role="alert" hidden></p>
+    <button type="submit" class="btn big" id="go">Create our lists</button>
+  </form>
+
+  <section id="done" hidden>
+    <p class="lead">Your family's lists are ready.</p>
+    <div class="step">
+      <h2 id="done-h" tabindex="-1">Send this link to your family</h2>
+      <p>Anyone with the link can get in, so only send it to the people on the list. Save it somewhere too: it is the only way back to your lists.</p>
+      <div class="linkrow">
+        <input id="link" type="text" readonly aria-label="Your family's link">
+        <button type="button" class="btn" id="copy">Copy</button>
+      </div>
+      <div class="row">
+        <a class="btn" id="open" href="#">Open our lists</a>
+      </div>
+      <p class="note" id="copied" role="status"></p>
+      <p class="note">Remember your password. You are the one who can reset everyone else's, so nobody can reset yours.</p>
+    </div>
+  </section>
+</main>
+
+<script src="/festive.js"></script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var rows = [], me = 0, MAX = 20;
+
+  function tidy(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function fail(msg, el) {
+    var e = $('err');
+    e.textContent = msg; e.hidden = false;
+    if (el) el.focus();
+  }
+
+  // Each row is a name and a "this is me" choice. Values live in the inputs, so redrawing never loses typing.
+  function draw(focusLast) {
+    var ul = $('names');
+    ul.replaceChildren();
+    rows.forEach(function (input, i) {
+      var li = document.createElement('li');
+      var pick = document.createElement('label'), radio = document.createElement('input');
+      radio.type = 'radio'; radio.name = 'me'; radio.checked = i === me;
+      radio.addEventListener('change', function () { me = i; });
+      pick.appendChild(radio); pick.appendChild(document.createTextNode('Me'));
+      var rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'rm'; rm.textContent = '×';
+      rm.setAttribute('aria-label', 'Remove person ' + (i + 1));
+      rm.disabled = rows.length <= 2;
+      rm.addEventListener('click', function () {
+        rows.splice(i, 1);
+        if (me === i) me = 0; else if (me > i) me--;
+        draw();
+      });
+      input.setAttribute('aria-label', 'Name of person ' + (i + 1));
+      li.appendChild(input); li.appendChild(pick); li.appendChild(rm);
+      ul.appendChild(li);
+    });
+    $('add').disabled = rows.length >= MAX;
+    if (focusLast) rows[rows.length - 1].focus();
+  }
+  function addRow(focus) {
+    if (rows.length >= MAX) return;
+    var input = document.createElement('input');
+    input.type = 'text'; input.maxLength = 24; input.placeholder = 'Name';
+    input.setAttribute('autocapitalize', 'words');
+    input.addEventListener('keydown', function (ev) {   // Enter moves down the list instead of sending the form early
+      if (ev.key !== 'Enter') return;
+      ev.preventDefault();
+      var next = rows[rows.indexOf(input) + 1];
+      if (next) next.focus(); else addRow(true);
+    });
+    rows.push(input);
+    draw(focus);
+  }
+
+  function preview() {
+    var t = tidy($('title').value), p = $('preview');
+    p.replaceChildren();
+    if (!t) return;
+    var em = document.createElement('em');
+    em.textContent = 'Christmas';
+    p.appendChild(document.createTextNode(t + ' ')); p.appendChild(em); p.appendChild(document.createTextNode(' Lists'));
+  }
+
+  async function submit(ev) {
+    ev.preventDefault();
+    if ($('go').disabled) return;
+    $('err').hidden = true;
+    var title = tidy($('title').value);
+    if (!title) return fail('Give your family a name first.', $('title'));
+    // Blank rows are ignored, so "me" has to be found again among the ones that are left.
+    var names = [], mine = -1, seen = {}, dupe = null;
+    rows.forEach(function (input, i) {
+      var n = tidy(input.value);
+      if (!n) return;
+      if (seen[n.toLowerCase()]) dupe = dupe || input;
+      seen[n.toLowerCase()] = true;
+      if (i === me) mine = names.length;
+      names.push(n);
+    });
+    if (names.length < 2) return fail('Add at least two people.', rows[0]);
+    if (dupe) return fail('Two people have the same name. Change one so they can be told apart.', dupe);
+    if (mine < 0) return fail('Mark which person is you, and make sure that row has a name.', rows[me] || rows[0]);
+    var pass = $('pass').value;
+    if (pass.length < 4) return fail('Your password needs at least 4 characters.', $('pass'));
+    if (pass !== $('pass2').value) return fail("The two passwords don't match. Type it again.", $('pass2'));
+
+    $('go').disabled = true; $('go').textContent = 'Creating…';
+    try {
+      var res = await fetch('/api/create', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ title: title, people: names, me: mine, password: pass, code: $('code').value.trim() })
+      });
+      var out = await res.json().catch(function () { return {}; });
+      if (!res.ok) throw out;
+      // You are already signed in on this device when the lists open.
+      try { ($('keep').checked ? localStorage : sessionStorage).setItem('fcl:' + out.key, JSON.stringify({ me: out.me, token: out.token })); } catch (e) {}
+      var link = location.origin + '/' + out.key + '/';
+      $('link').value = link; $('open').href = link;
+      $('setup').hidden = true; $('done').hidden = false;
+      window.scrollTo(0, 0);
+      $('done-h').focus();
+    } catch (e) {
+      $('go').disabled = false; $('go').textContent = 'Create our lists';
+      var code = e && e.error;
+      fail(code === 'code' ? "That invite code isn't right." : code === 'full' ? 'This site is not taking new families right now.'
+        : code === 'people' ? 'Check the names: each person needs a different one.'
+        : "That didn't go through. Check your connection and try again.", code === 'code' ? $('code') : null);
+    }
+  }
+
+  $('title').addEventListener('input', preview);
+  $('add').addEventListener('click', function () { addRow(true); });
+  $('setup').addEventListener('submit', submit);
+  $('copy').addEventListener('click', async function () {
+    var input = $('link');
+    try { await navigator.clipboard.writeText(input.value); $('copied').textContent = 'Link copied.'; }
+    catch (e) { input.focus(); input.select(); $('copied').textContent = 'Press Ctrl or Command + C to copy.'; }
+  });
+  for (var i = 0; i < 4; i++) addRow(false);
+  fetch('/api/config').then(function (r) { return r.json(); }).then(function (c) { $('code-wrap').hidden = !c.needsCode; }).catch(function () {});
+})();
+</script>
+</body>
+</html>

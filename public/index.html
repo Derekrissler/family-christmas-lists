@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Family Christmas Lists</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{/* Colors live in festive.css: an evergreen night with cream paper tags and pages. */
+--picbg:#fff;--display:"Fraunces",Georgia,"Times New Roman",serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+main{max-width:1000px;margin:0 auto;padding:40px 20px 64px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.btn{padding:10px 16px;border:1px solid var(--ink);border-radius:9px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;cursor:pointer}
+.btn:hover{background:var(--green);border-color:var(--green)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--mute)}
+.btn.ghost:hover{background:transparent;color:var(--green);border-color:var(--green)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{padding:0;border:0;background:none;color:var(--green);font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.chip{padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-weight:500;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="festive.css">
+</head>
+<body>
+<main id="app">
+
+<style>
+.banner{margin:0 0 22px;padding:12px 16px;border:1px solid var(--red);border-left-width:5px;border-radius:8px;background:var(--card);font-weight:500}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;padding-bottom:20px;border-bottom:6px solid;border-image:var(--candy) 6}
+h1{margin:0;font:700 clamp(34px,6vw,54px)/1 var(--display);letter-spacing:-.02em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+.sub{margin:10px 0 0;max-width:46ch;color:var(--mute)}
+.me{max-width:360px}
+.me-now{margin:0}
+.in-list .sub,.in-list .countdown{display:none}
+.in-list h1{font-size:24px}
+.in-list .top{align-items:center;padding-bottom:12px}
+</style>
+<div class="banner" id="banner" role="status" hidden></div>
+<header class="top">
+  <div>
+    <p class="countdown" data-countdown></p>
+    <h1><span id="fam-title">Family</span> <em>Christmas</em> Lists</h1>
+    <p class="sub" id="sub">Tap a tag to shop for someone, or open your own to add things and leave notes.</p>
+  </div>
+  <div class="me" id="me">
+    <p class="me-now" id="me-now" hidden>You're <b id="me-name"></b>. <button type="button" class="link" id="me-set">Settings</button> <span aria-hidden="true">&middot;</span> <button type="button" class="link" id="me-out">Sign out</button></p>
+  </div>
+</header>
+
+<style>
+#home{padding-top:48px}
+.tags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 24px}
+.tag{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;height:100%;min-height:236px;padding:52px 22px 20px;border:0;border-radius:0 0 12px 12px;text-align:left;cursor:pointer;
+background:linear-gradient(135deg,transparent 24px,var(--card) 24.6px) left/50.5% 100% no-repeat,linear-gradient(-135deg,transparent 24px,var(--card) 24.6px) right/50.5% 100% no-repeat;
+filter:drop-shadow(0 0 .7px var(--mute)) drop-shadow(0 12px 16px rgba(0,0,0,.35));transform-origin:50% 20px;transition:transform .3s cubic-bezier(.3,1.6,.5,1);animation:hang 1.2s cubic-bezier(.3,.7,.3,1) backwards}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--page);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.tag::after{content:"";position:absolute;left:50%;top:-22px;width:2px;height:43px;margin-left:-1px;border-radius:2px;background:#e5493d;transform:rotate(7deg);transform-origin:50% 100%}
+li:nth-child(even) .tag::after{background:var(--gold);transform:rotate(-6deg)}
+.tag:hover{transform:rotate(-1.6deg)}
+li:nth-child(even) .tag:hover{transform:rotate(1.6deg)}
+li:nth-child(2) .tag{animation-delay:.07s}li:nth-child(3) .tag{animation-delay:.14s}li:nth-child(4) .tag{animation-delay:.21s}li:nth-child(5) .tag{animation-delay:.28s}li:nth-child(6) .tag{animation-delay:.35s}li:nth-child(n+7) .tag{animation-delay:.42s}
+@keyframes hang{0%{transform:rotate(-6deg)}35%{transform:rotate(3.5deg)}65%{transform:rotate(-1.5deg)}100%{transform:rotate(0)}}
+.to{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tag.mine .to{padding:1px 7px;border:1.5px solid var(--red);border-radius:3px;color:var(--red);transform:rotate(-3deg)}
+.who{margin-top:4px;font:700 clamp(26px,4.4vw,40px)/1.05 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
+.count{margin-top:6px;font-size:13px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums}
+.peek{margin:10px 0 14px;color:var(--mute);font-size:13.5px;line-height:1.45}
+.go{margin-top:auto;width:100%;padding-top:12px;border-top:1px dashed var(--line);font-weight:600;font-size:14px}
+.go::after{content:"\00a0\2192"}
+.tag.mine .go{color:var(--red)}
+.foot{margin:40px 0 0;max-width:70ch;color:var(--mute);font-size:13px}
+@media (max-width:720px){.tags{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 14px}.tag{min-height:204px;padding:46px 14px 16px}}
+@media (max-width:350px){.tags{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="home" aria-label="Everyone's lists">
+  <ul class="tags" id="tags"></ul>
+  <p class="foot">Prices on a list are whatever its owner typed, so check the store before you buy. Everyone signs in with their own password. Your own list opens for editing only, and what has been bought for you is never sent to your device.</p>
+</section>
+
+<style>
+#list{max-width:800px;margin-top:26px;padding:10px 26px 14px;border-radius:14px;background:var(--bg);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.items li:last-child{border-bottom:0}
+.back{padding:8px 0;border:0;background:none;color:var(--mute);font-weight:500;cursor:pointer}
+.back::before{content:"\2190\00a0"}
+.back:hover{color:var(--ink)}
+.kicker{margin:14px 0 0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+#l-name{margin:4px 0 8px;font:700 clamp(34px,7vw,52px)/1.05 var(--display);letter-spacing:-.02em;outline:0}
+.lsub{margin:0;max-width:62ch;color:var(--mute)}
+.prog{height:6px;max-width:320px;margin:14px 0 0;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;width:0;height:100%;border-radius:99px;background:var(--green);transition:width .4s}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.items{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(150px,200px);gap:8px 18px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.item.noimg{grid-template-columns:minmax(0,1fr) minmax(150px,200px)}
+.thumb{display:block;width:72px;height:72px;border:1px solid var(--line);border-radius:10px;background:var(--picbg);overflow:hidden}
+.thumb img{display:block;width:100%;height:100%;padding:4px;object-fit:contain}
+.title{margin:0;font:500 19px/1.3 var(--display);overflow-wrap:anywhere}
+.item.got .title{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--green);text-decoration-thickness:2px}
+.note{margin:10px 0 0;padding:1px 0 2px 12px;border-left:3px solid var(--red);font:italic 500 16px/1.45 var(--display);overflow-wrap:anywhere;white-space:pre-line}
+.note-by{display:block;font:600 11px/1.7 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;font-size:14px;color:var(--mute)}
+.price{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.store{color:var(--green);font-weight:600;overflow-wrap:anywhere}
+.store::after{content:"\00a0\2197"}
+.addnote{margin-top:10px;font-size:14px}
+.act{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.act input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px}
+.status{display:flex;align-items:flex-start;gap:6px;margin:0;font-weight:600;font-size:14px;line-height:1.35;color:var(--green)}
+.status svg{flex:none;margin-top:2px}
+.small{margin:0;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.warn{margin:8px 0 0;font-size:13px;font-weight:500;color:var(--red)}
+.act .warn{margin:0}
+.act .link{align-self:flex-start;font-size:14px}
+.link.danger{color:var(--red)}
+.empty{margin:0;padding:28px 0;color:var(--mute)}
+@media (max-width:640px){#list{padding:8px 16px 10px}.item.noimg{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:72px minmax(0,1fr)}.act{grid-column:1/-1}}
+</style>
+<section id="list" hidden>
+  <button type="button" class="back" id="back">Everyone's lists</button>
+  <p class="kicker" id="l-kicker">Shopping for</p>
+  <h2 id="l-name" tabindex="-1"></h2>
+  <p class="lsub" id="l-sub"></p>
+  <div class="prog" id="l-prog" hidden><i id="l-prog-i"></i></div>
+  <div class="bar" id="l-bar"></div>
+  <ul class="items" id="l-items"></ul>
+  <p class="empty" id="l-empty" hidden></p>
+</section>
+
+</main>
+
+<style>
+.veil{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(17,24,21,.62);overflow:auto}
+.sheet{position:relative;width:100%;max-width:440px;padding:28px 24px 24px;border-radius:14px;background:var(--card);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.sheet h2{margin:0 0 8px;font:700 28px/1.1 var(--display);letter-spacing:-.01em}
+.sheet p{margin:0}
+.x{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer}
+.x:hover{color:var(--ink)}
+.who-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.who-opts .btn{padding:14px 10px;font-size:16px}
+.who-opts .btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.sheet label{display:block;margin:16px 0 6px;font-weight:600;font-size:14px}
+.sheet label span{font-weight:400;color:var(--mute)}
+.sheet input,.sheet textarea{display:block;width:100%;padding:11px 12px;border:1px solid var(--mute);border-radius:9px;background:var(--bg);font-size:16px;line-height:1.4}
+.sheet textarea{resize:vertical;min-height:84px}
+.sheet .btn.wide{width:100%;margin-top:14px;padding:13px 16px;font-size:15px}
+.sheet .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.err{margin-top:12px!important;font-weight:500;color:var(--red)}
+.sheet h3{margin:26px 0 6px;padding-top:18px;border-top:1px solid var(--line);font:700 19px/1.2 var(--display)}
+.sheet .check{display:flex;align-items:flex-start;gap:10px;font-weight:500}
+.sheet .check input{flex:none;width:18px;height:18px;margin:2px 0 0;padding:0}
+.sheet .check span{display:block}
+.sheet .hint{margin-top:10px;font-size:13px;color:var(--mute)}
+.sheet .ok{margin-top:10px;font-weight:500;color:var(--green)}
+.new{display:block;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.linkrow{display:flex;gap:8px;margin-top:12px}
+.linkrow input{flex:1;min-width:0;font-size:14px}
+.linkrow .btn{flex:none}
+.ppl{list-style:none;margin:8px 0 0;padding:0}
+.ppl li{padding:12px 0;border-bottom:1px solid var(--line)}
+.ppl .acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:6px;font-size:13px;color:var(--mute)}
+.ppl .acts .link{font-size:13px}
+.toast{position:fixed;left:50%;bottom:22px;z-index:20;max-width:calc(100% - 32px);padding:10px 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:500;font-size:14px;transform:translateX(-50%)}
+</style>
+<div class="veil" id="who" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Sign in">
+    <button type="button" class="x" id="who-x" data-close aria-label="Close" hidden>&times;</button>
+    <div id="who-pick">
+      <h2>Who are you?</h2>
+      <p>Pick your own name. You will make a password the first time, so nobody else can open the lists as you and you never see what has been bought for you.</p>
+      <div class="who-opts" id="who-opts"></div>
+      <p class="hint" id="who-wait">Loading the family…</p>
+    </div>
+    <form id="who-pass" autocomplete="off" novalidate hidden>
+      <h2 id="pw-h"></h2>
+      <p id="pw-p"></p>
+      <label for="pw-1" id="pw-1-l">Password</label>
+      <input id="pw-1" type="password" maxlength="100" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <div id="pw-2-wrap">
+        <label for="pw-2">Type it again</label>
+        <input id="pw-2" type="password" maxlength="100" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </div>
+      <label class="check" for="pw-keep"><input id="pw-keep" type="checkbox" checked><span>Stay signed in on this device <span>Turn this off on a computer you share.</span></span></label>
+      <p class="err" id="pw-err" role="alert" hidden></p>
+      <div class="row">
+        <button type="submit" class="btn" id="pw-go">Sign in</button>
+        <button type="button" class="btn ghost" id="pw-back">Back</button>
+      </div>
+      <p class="hint" id="pw-forgot" hidden></p>
+    </form>
+  </div>
+</div>
+<div class="veil" id="ed" hidden>
+  <form class="sheet" id="ed-form" role="dialog" aria-modal="true" aria-labelledby="ed-h" autocomplete="off" novalidate>
+    <button type="button" class="x" data-close aria-label="Close">&times;</button>
+    <h2 id="ed-h">Add to your list</h2>
+    <label for="ed-title">What is it?</label>
+    <input id="ed-title" type="text" maxlength="140" autocapitalize="sentences">
+    <label for="ed-note">Notes for whoever's shopping <span>size, color, which one, where to find it</span></label>
+    <textarea id="ed-note" rows="3" maxlength="600"></textarea>
+    <label for="ed-url">Link <span>optional</span></label>
+    <input id="ed-url" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://">
+    <label for="ed-price">Price <span>optional</span></label>
+    <input id="ed-price" type="text" maxlength="40" placeholder="$25">
+    <p class="err" id="ed-err" role="alert" hidden></p>
+    <div class="row">
+      <button type="submit" class="btn" id="ed-save">Save</button>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+    </div>
+  </form>
+</div>
+<div class="veil" id="set" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="set-h">
+    <button type="button" class="x" data-close aria-label="Close">&times;</button>
+    <h2 id="set-h">Settings</h2>
+    <p>Send this link to everyone in the family. Each person picks their name and makes their own password.</p>
+    <div class="linkrow">
+      <input id="set-link" type="text" readonly aria-label="Your family's link">
+      <button type="button" class="btn" id="set-copy">Copy</button>
+    </div>
+    <label class="check" for="set-keep"><input id="set-keep" type="checkbox"><span>Stay signed in on this device <span>You won't be asked for your password here again. Turn this off on a computer you share.</span></span></label>
+    <form id="cp-form" autocomplete="off" novalidate>
+      <h3>Change your password</h3>
+      <label for="cp-old">Current password</label>
+      <input id="cp-old" type="password" maxlength="100">
+      <label for="cp-new">New password <span>at least 4 characters</span></label>
+      <input id="cp-new" type="password" maxlength="100">
+      <p class="err" id="cp-err" role="alert" hidden></p>
+      <button type="submit" class="btn wide" id="cp-go">Change password</button>
+    </form>
+    <div id="set-admin" hidden>
+      <form id="ft-form" autocomplete="off" novalidate>
+        <h3>Family name</h3>
+        <label for="ft-title">Shown before "Christmas Lists"</label>
+        <div class="linkrow">
+          <input id="ft-title" type="text" maxlength="40">
+          <button type="submit" class="btn" id="ft-go">Save</button>
+        </div>
+      </form>
+      <h3>People</h3>
+      <p class="hint">You set this family up, so you can add people, fix names, and reset a forgotten password. Removing someone deletes their list.</p>
+      <ul class="ppl" id="set-people"></ul>
+      <form id="ap-form" autocomplete="off" novalidate>
+        <label for="ap-name">Add a person</label>
+        <div class="linkrow">
+          <input id="ap-name" type="text" maxlength="24" autocapitalize="words">
+          <button type="submit" class="btn" id="ap-go">Add</button>
+        </div>
+      </form>
+      <p class="err" id="ad-err" role="alert" hidden></p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="festive.js"></script>
+<script>
+// Storage for the Cloudflare version: the same calls the page already makes, sent to this site's own API.
+(function () {
+  var subs = [], token = null;
+  var CODES = { 400: 'invalid_argument', 401: 'unauthenticated', 403: 'permission_denied', 404: 'not_found', 409: 'conflict', 429: 'locked' };
+  function call(path, opt) {
+    opt = opt || {};
+    opt.headers = Object.assign({}, opt.headers, token ? { authorization: 'Bearer ' + token } : null);
+    return fetch(path, opt).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (body) {
+        if (!r.ok) throw { code: body.error === 'full' ? 'quota_exceeded' : CODES[r.status] || 'unavailable', error: body.error || '' };
+        return body;
+      });
+    });
+  }
+  function snap(rows) {
+    return { docs: rows.map(function (r) { return { id: r.id, data: function () { return r; } }; }), metadata: { fromCache: false, hasPendingWrites: false } };
+  }
+  function pull(s) {
+    if (!s.on) return;
+    var sent = token;
+    call(s.url).then(function (rows) {
+      var sig = JSON.stringify(rows);
+      if (s.on && sent === token && sig !== s.last) { s.last = sig; s.next(s.raw ? rows : snap(rows)); }   // an answer from before a sign-in or sign-out is dropped
+    }).catch(function (e) { if (s.on && s.fail && e && e.code === 'not_found') s.fail(e); /* otherwise try again on the next tick */ });
+  }
+  function refresh() { subs.forEach(pull); }
+  function sub(url, next, raw, fail) {
+    var s = { url: url, next: next, on: true, last: null, raw: raw, fail: fail };
+    subs.push(s); pull(s);
+    return function () { s.on = false; subs = subs.filter(function (x) { return x !== s; }); };
+  }
+  function post(path, body) {
+    return call(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(refresh);
+  }
+  function doc(path) {
+    var i = path.indexOf('/'), coll = path.slice(0, i), id = path.slice(i + 1);
+    return {
+      id: id, path: path,
+      set: function (d) { return post('api/' + coll + '/set', { id: id, data: d }); },
+      update: function (d) { return post('api/' + coll + '/update', { id: id, data: d }); },
+      delete: function () { return post('api/' + coll + '/delete', { id: id }); }
+    };
+  }
+  function newId() { return 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  function collection(c) {
+    return {
+      onSnapshot: function (next) { return sub('api/' + c, next); },
+      where: function (f, op, v) { return { onSnapshot: function (next) { return sub('api/' + c + '?' + f + '=' + encodeURIComponent(v), next); } }; },
+      doc: function (id) { return doc(c + '/' + (id || newId())); }
+    };
+  }
+  setInterval(function () { if (!document.hidden) refresh(); }, 8000);   // other people's changes show up within a few seconds
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+  var store = {
+    doc: doc, collection: collection,
+    watch: function (url, next, fail) { return sub(url, next, true, fail); },
+    send: function (path, body) { return call(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); },
+    setToken: function (t) { token = t || null; subs.forEach(function (s) { s.last = null; }); refresh(); },
+    refresh: refresh
+  };
+  window.claude = { use: function (name) { return Promise.resolve(name === 'db' ? store : name === 'user' ? { can: function () { return Promise.resolve(true); } } : null); } };
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  // The family key is the first part of the address. People and the family name load from the server.
+  var KEY = location.pathname.split('/')[1] || '', SAVE = 'fcl:' + KEY;
+  var PEOPLE = [], WHO = {};
+
+  // me: who is signed in. mode: 'shop' shows purchases, 'own' never loads them (and the server refuses to send them).
+  var S = {
+    me: null, view: 'home', owner: null, mode: null, filter: 'all',
+    items: [], ready: false, slow: false, failed: false, noDb: false, canWrite: null,
+    buys: [], buysReady: false, buysStale: false,
+    busy: new Set(), removing: null,
+    fam: null, noFam: false, picking: null, pickMode: null, confirm: null
+  };
+  var db = null, stopBuys = null, editing = null, lastFocus = null, toastTimer = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function nameOf(id) { return WHO[id] || 'Someone'; }
+  function num(v) { return typeof v === 'number' && isFinite(v) ? v : 0; }
+  function byOrder(a, b) { return (num(a.order) - num(b.order)) || (num(a.createdAt) - num(b.createdAt)) || String(a.id).localeCompare(String(b.id)); }
+  function okUrl(u) { return typeof u === 'string' && u.length <= 800 && /^https:\/\/[^\s<>"']+$/i.test(u) ? u : null; }
+  function okImg(s) { return typeof s === 'string' && (/^img\/[a-z0-9-]+\.(?:jpe?g|png|webp)$/.test(s) || /^\/_blob\/[^\s<>"']+$/.test(s)) ? s : null; }
+  function clean(s, max, lines) {
+    s = String(s == null ? '' : s);
+    s = lines ? s.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n') : s.replace(/\s+/g, ' ');
+    return s.trim().slice(0, max);
+  }
+  function storeOf(item, url) {
+    if (typeof item.store === 'string' && item.store.trim()) return item.store.trim().slice(0, 40);
+    try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return 'Open link'; }
+  }
+  function names(list) {
+    if (list.length < 2) return list.join('');
+    return list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
+  }
+  function listOf(pid) {
+    return S.items.filter(function (i) { return i && i.owner === pid && !i.removed && typeof i.title === 'string'; }).sort(byOrder);
+  }
+
+  // Everything that comes from shared data goes in as text nodes or checked attributes, never as markup.
+  function h(tag, attrs) {
+    var el = document.createElement(tag), k, v, i, kid;
+    if (attrs) for (k in attrs) {
+      v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k === 'text') el.textContent = v;
+      else if (k === 'class') el.className = v;
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (i = 2; i < arguments.length; i++) {
+      kid = arguments[i];
+      if (kid == null || kid === false) continue;
+      el.appendChild(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    }
+    return el;
+  }
+  function checkIcon() {
+    var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+    s.setAttribute('viewBox', '0 0 16 16'); s.setAttribute('width', '16'); s.setAttribute('height', '16'); s.setAttribute('aria-hidden', 'true');
+    p.setAttribute('d', 'M3 8.5l3.2 3.2L13 4.8'); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor');
+    p.setAttribute('stroke-width', '2.2'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+    s.appendChild(p);
+    return s;
+  }
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 3400);
+  }
+  function saveFailed(e) {
+    var code = e && e.code;
+    if (code === 'unauthenticated') { signOut('Please sign in again.'); return; }
+    if (code === 'invalid_argument' && S.canWrite !== true) S.canWrite = false;
+    toast(S.canWrite === false ? "Your account can't save changes here."
+      : code === 'quota_exceeded' ? "Storage is full, so that didn't save."
+      : "That didn't save. Check your connection and try again.");
+  }
+
+  /* ---------- who you are ---------- */
+
+  // Signing in gives this device a token. It is kept here so you stay signed in, or only until the tab closes on a shared computer.
+  function saved() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(SAVE) || sessionStorage.getItem(SAVE)); } catch (e) { raw = null; }
+    return raw && typeof raw.me === 'string' && typeof raw.token === 'string' ? raw : null;
+  }
+  function kept() { try { return !!localStorage.getItem(SAVE); } catch (e) { return false; } }
+  function forget() { try { localStorage.removeItem(SAVE); sessionStorage.removeItem(SAVE); } catch (e) {} }
+  function remember(me, token, keep) {
+    forget();
+    try { (keep ? localStorage : sessionStorage).setItem(SAVE, JSON.stringify({ me: me, token: token })); } catch (e) {}
+  }
+  function signedIn(id, token, keep) {
+    remember(id, token, keep);
+    S.me = id;
+    db.setToken(token);
+    closeVeil();
+    if (S.view === 'list') { leaveList(); return; }
+    render();
+  }
+  function signOut(msg) {
+    forget();
+    S.me = null;
+    if (db) db.setToken(null);
+    closeVeil();
+    if (S.view === 'list') leaveList(); else render();
+    if (msg) toast(msg);
+    askWho();
+  }
+  // Nothing behind this works until you are signed in.
+  function askWho() {
+    showVeil('who', null);
+    showNames();
+  }
+  function showNames() {
+    S.picking = null; S.pickMode = null;
+    $('who-pick').hidden = false; $('who-pass').hidden = true;
+    var first = $('who-opts').querySelector('button');
+    if (first) first.focus();
+  }
+  function pickName(id) {
+    var p = PEOPLE.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    var fresh = !p.claimed, org = S.fam ? S.fam.organizer : null;
+    S.picking = id; S.pickMode = fresh ? 'create' : 'enter';
+    $('who-pick').hidden = true; $('who-pass').hidden = false;
+    $('pw-h').textContent = fresh ? 'Hi, ' + p.name + '. Make a password' : 'Welcome back, ' + p.name;
+    $('pw-p').textContent = fresh ? "This is your first time here. From now on this name only opens with your password, so pick one you'll remember. Use at least 4 characters."
+      : 'Enter your password to open the lists.';
+    $('pw-1-l').textContent = fresh ? 'New password' : 'Password';
+    $('pw-1').setAttribute('autocomplete', fresh ? 'new-password' : 'current-password');
+    $('pw-1').value = ''; $('pw-2').value = '';
+    $('pw-2-wrap').hidden = !fresh;
+    $('pw-go').textContent = fresh ? 'Save and sign in' : 'Sign in';
+    $('pw-go').disabled = false;
+    $('pw-err').hidden = true;
+    $('pw-forgot').hidden = fresh;
+    $('pw-forgot').textContent = org === id ? 'Forgot it? You set this family up, so nobody else can reset yours.' : 'Forgot it? ' + nameOf(org) + ' can reset it from Settings.';
+    $('pw-1').focus();
+  }
+  function pwError(msg, fieldId) {
+    var e = $('pw-err');
+    e.textContent = msg; e.hidden = false;
+    $(fieldId).focus();
+  }
+  async function submitPass(ev) {
+    ev.preventDefault();
+    var id = S.picking, mode = S.pickMode, pass = $('pw-1').value;
+    if (!db || !id || $('pw-go').disabled) return;
+    if (!pass) return pwError('Type your password.', 'pw-1');
+    if (mode === 'create' && pass.length < 4) return pwError('Use at least 4 characters.', 'pw-1');
+    if (mode === 'create' && pass !== $('pw-2').value) return pwError("Those two don't match. Type it again.", 'pw-2');
+    $('pw-go').disabled = true; $('pw-err').hidden = true;
+    try {
+      var r = await db.send('api/signin', { person: id, password: pass, mode: mode });
+      signedIn(r.me, r.token, $('pw-keep').checked);
+    } catch (e) {
+      var err = e && e.error;
+      if (err === 'claimed' || err === 'unclaimed') {   // the name changed state since this page last checked
+        PEOPLE.forEach(function (x) { if (x.id === id) x.claimed = err === 'claimed'; });
+        pickName(id);
+        pwError(err === 'claimed' ? 'Someone already made a password for this name. Enter it to sign in.' : 'This password was reset. Make a new one.', 'pw-1');
+        db.refresh();
+        return;
+      }
+      $('pw-go').disabled = false;
+      pwError(err === 'wrong' ? "That password isn't right."
+        : err === 'locked' ? 'Too many tries. Wait a minute, then try again.'
+        : err === 'short' ? 'Use at least 4 characters.'
+        : "Couldn't sign in. Check your connection and try again.", 'pw-1');
+    }
+  }
+
+  /* ---------- moving between views ---------- */
+
+  function openList(pid) {
+    if (!WHO[pid]) return;
+    if (!S.me) { askWho(); return; }
+    enterList(pid, pid === S.me ? 'own' : 'shop');
+  }
+  function enterList(pid, mode) {
+    S.view = 'list'; S.owner = pid; S.mode = mode; S.filter = 'all'; S.removing = null;
+    watchBuys(mode === 'shop' ? pid : null);
+    render();
+    window.scrollTo(0, 0);
+    $('l-name').focus({ preventScroll: true });
+  }
+  function leaveList() {
+    watchBuys(null);
+    S.view = 'home'; S.owner = null; S.mode = null; S.removing = null;
+    render();
+    window.scrollTo(0, 0);
+  }
+  // Purchases are only ever requested for a list you opened as a shopper.
+  function watchBuys(pid) {
+    if (stopBuys) { try { stopBuys(); } catch (e) {} stopBuys = null; }
+    S.buys = []; S.buysReady = false; S.buysStale = false;
+    if (!pid || !db || pid === S.me) return;
+    stopBuys = db.collection('buys').where('owner', '==', pid).onSnapshot(function (snap) {
+      if (S.owner !== pid || S.mode !== 'shop') return;
+      S.buys = snap.docs.map(function (d) { var o = Object.assign({}, d.data()); o.id = d.id; return o; });
+      S.buysReady = true;
+      S.buysStale = !!(snap.metadata && snap.metadata.fromCache && !snap.metadata.hasPendingWrites);
+      render();
+    }, function () {
+      if (S.owner !== pid) return;
+      S.buysReady = false; S.failed = true; render();
+    });
+  }
+
+  /* ---------- drawing ---------- */
+
+  function render() {
+    var a = document.activeElement, inList = a && a.id && $('list').contains(a);
+    var keep = inList ? { id: a.id, field: /^(INPUT|TEXTAREA)$/.test(a.tagName), v: a.value, s: a.selectionStart, e: a.selectionEnd } : null;
+
+    $('app').classList.toggle('in-list', S.view === 'list');
+    renderBanner(); renderMe(); renderTags();
+    $('home').hidden = S.view !== 'home';
+    $('list').hidden = S.view !== 'list';
+    if (S.view === 'list') renderList();
+
+    if (keep) {
+      var el = $(keep.id);
+      if (!el && !keep.field) {       // the button you pressed was replaced: land on its neighbour
+        var item = keep.id.slice(keep.id.indexOf('-') + 1);
+        ['undo', 'buy', 'edit', 'rm'].some(function (kind) { el = $(kind + '-' + item); return !!el; });
+      }
+      if (el) {
+        if (keep.field) el.value = keep.v;
+        el.focus({ preventScroll: true });
+        if (keep.field) { try { el.setSelectionRange(keep.s, keep.e); } catch (e) {} }
+      }
+    }
+  }
+
+  function renderBanner() {
+    var msg = '';
+    if (S.noFam) msg = "This link doesn't match a family's lists. Check the link you were sent.";
+    else if (S.noDb) msg = "The lists could not be reached.";
+    else if (S.failed) msg = "The lists stopped loading. Reload this page to try again.";
+    else if (S.slow && !S.ready) msg = "Still loading the lists. They will show up as soon as the connection answers.";
+    else if (S.canWrite === false) msg = "You can look around, but your account can't save changes here. ";
+    var b = $('banner');
+    b.textContent = msg; b.hidden = !msg;
+  }
+
+  var whoSig = null, tagSig = null;
+  function renderMe() {
+    var title = S.fam ? S.fam.title : 'Family', n = PEOPLE.length;
+    $('me-now').hidden = !S.me || !S.fam;
+    $('me-name').textContent = nameOf(S.me);
+    $('fam-title').textContent = title;
+    document.title = title + ' Christmas Lists';
+    $('sub').textContent = (n ? n + ' lists, ' + new Date().getFullYear() + '. ' : '') + 'Tap a tag to shop for someone, or open your own to add things and leave notes.';
+    var sig = JSON.stringify(PEOPLE) + S.noFam;
+    if (sig === whoSig) return;
+    whoSig = sig;
+    var box = $('who-opts'), had = box.contains(document.activeElement);
+    box.replaceChildren();
+    PEOPLE.forEach(function (p) {
+      box.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: function () { pickName(p.id); } }, p.name, p.claimed ? null : h('span', { class: 'new', text: 'First time' })));
+    });
+    $('who-wait').hidden = n > 0 || S.noFam;
+    if ((had || (!$('who').hidden && !S.picking)) && box.firstChild) box.firstChild.focus();
+  }
+
+  function shorten(t) {
+    t = String(t || '');
+    if (t.length <= 30) return t;
+    var cut = t.slice(0, 30), sp = cut.lastIndexOf(' ');
+    return (sp > 14 ? cut.slice(0, sp) : cut).replace(/[\s,;:(-]+$/, '') + '…';
+  }
+  function renderTags() {
+    var ul = $('tags'), sig = PEOPLE.map(function (p) { return p.id + ':' + p.name; }).join('|');
+    if (sig !== tagSig) {   // rebuilt only when the family changes, so the tags don't swing again on every refresh
+      tagSig = sig;
+      ul.replaceChildren();
+      PEOPLE.forEach(function (p) {
+        ul.appendChild(h('li', null, h('button', { type: 'button', class: 'tag', 'data-p': p.id, onclick: function () { openList(p.id); } },
+          h('span', { class: 'holly', 'aria-hidden': 'true' }), h('span', { class: 'to', text: 'To' }), h('span', { class: 'who', text: p.name }), h('span', { class: 'count' }), h('span', { class: 'peek' }), h('span', { class: 'go' }))));
+      });
+    }
+    document.querySelectorAll('.tag').forEach(function (btn) {
+      var pid = btn.getAttribute('data-p'), mine = S.me === pid, list = listOf(pid), n = list.length;
+      btn.classList.toggle('mine', mine);
+      btn.querySelector('.to').textContent = mine ? 'Your list' : 'To';
+      btn.querySelector('.count').textContent = S.ready ? (n ? n + (n === 1 ? ' wish' : ' wishes') : 'Nothing yet')
+        : (S.noDb || S.failed ? ' ' : 'Loading…');
+      var first = list.slice(0, 3).map(function (i) { return shorten(i.title); });
+      btn.querySelector('.peek').textContent = first.join(', ') + (n > first.length ? ', and ' + (n - first.length) + ' more' : '');
+      btn.querySelector('.go').textContent = mine ? 'Edit my list' : 'Shop for ' + nameOf(pid);
+    });
+  }
+
+  function renderList() {
+    var pid = S.owner, shop = S.mode === 'shop', nm = nameOf(pid);
+    var all = S.items.filter(function (i) { return i && i.owner === pid && typeof i.title === 'string'; }).sort(byOrder);
+    var buysOf = new Map();
+    if (shop) S.buys.forEach(function (b) {
+      if (!b || b.owner !== pid || !WHO[b.by] || typeof b.item !== 'string') return;
+      if (!buysOf.has(b.item)) buysOf.set(b.item, []);
+      buysOf.get(b.item).push(b);
+    });
+    var rows = all.filter(function (i) { return !i.removed || (shop && buysOf.has(i.id)); });
+    var live = rows.filter(function (i) { return !i.removed; });
+    var bar = $('l-bar'), ul = $('l-items'), empty = $('l-empty'), sub = $('l-sub'), prog = $('l-prog');
+
+    $('l-kicker').textContent = shop ? 'Shopping for' : 'Your list';
+    $('l-name').textContent = nm;
+    bar.replaceChildren(); ul.replaceChildren();
+    prog.hidden = true;
+
+    var shown = rows, emptyMsg = '';
+    if (shop) {
+      var got = live.filter(function (i) { return buysOf.has(i.id); }).length;
+      sub.textContent = !S.ready ? 'Loading the list…'
+        : !S.buysReady ? 'Checking what has been bought…'
+        : (live.length ? got + ' of ' + live.length + ' bought. ' : '') + nm + " can't see any of this." + (S.buysStale ? ' Checking for newer marks…' : '');
+      if (S.buysReady && live.length) { prog.hidden = false; $('l-prog-i').style.width = Math.round(100 * got / live.length) + '%'; }
+      var counts = { all: rows.length, need: live.length - got, got: rows.length - (live.length - got) };
+      [['all', 'All'], ['need', 'Still needed'], ['got', 'Bought']].forEach(function (f) {
+        bar.appendChild(h('button', {
+          type: 'button', class: 'chip', id: 'f-' + f[0], 'aria-pressed': String(S.filter === f[0]),
+          onclick: function () { S.filter = f[0]; render(); }
+        }, f[1] + (S.buysReady ? ' ' + counts[f[0]] : '')));
+      });
+      if (S.filter === 'need') shown = live.filter(function (i) { return !buysOf.has(i.id); });
+      if (S.filter === 'got') shown = rows.filter(function (i) { return buysOf.has(i.id); });
+      if (S.ready && !shown.length) emptyMsg = !rows.length ? nm + " hasn't added anything yet."
+        : S.filter === 'got' ? 'Nothing has been bought yet.' : 'Everything on this list has been bought.';
+    } else {
+      sub.textContent = "Add things, fix them up, and leave notes for whoever's shopping. Who bought what stays hidden from you.";
+      bar.appendChild(h('button', { type: 'button', class: 'btn', id: 'add-new', disabled: !db || S.canWrite === false, onclick: function () { openEditor(null); } }, 'Add something'));
+      if (S.ready && !shown.length) emptyMsg = 'Your list is empty. Add the first thing.';
+    }
+    shown.forEach(function (item) { ul.appendChild(row(item, buysOf.get(item.id) || [], shop, nm)); });
+    ul.hidden = !shown.length;
+    empty.textContent = emptyMsg; empty.hidden = !emptyMsg;
+  }
+
+  function row(item, buys, shop, nm) {
+    var url = okUrl(item.url), img = okImg(item.img);
+    var li = h('li', { class: 'item' + (img ? '' : ' noimg') + (buys.length ? ' got' : '') });
+    if (img) {
+      var pic = h('img', { src: img, alt: '', loading: 'lazy' });
+      li.appendChild(url ? h('a', { class: 'thumb', href: url, target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Open the store page for ' + item.title }, pic)
+        : h('span', { class: 'thumb' }, pic));
+    }
+    var main = h('div', { class: 'main' }, h('h3', { class: 'title', text: item.title }));
+    if (item.note) main.appendChild(h('p', { class: 'note' }, h('span', { class: 'note-by', text: shop ? nm + "'s note" : 'Your note' }), String(item.note)));
+    var meta = h('p', { class: 'meta' });
+    if (item.price) meta.appendChild(h('span', { class: 'price', text: String(item.price) }));
+    if (url) meta.appendChild(h('a', { class: 'store', href: url, target: '_blank', rel: 'noopener noreferrer' }, storeOf(item, url)));
+    if (meta.childNodes.length) main.appendChild(meta);
+    if (item.removed) main.appendChild(h('p', { class: 'warn', text: nm + ' took this off the list.' }));
+    if (!shop && !item.note) main.appendChild(h('button', { type: 'button', class: 'link addnote', id: 'note-' + item.id, disabled: S.canWrite === false, onclick: function () { openEditor(item, 'ed-note'); } }, 'Add a note'));
+    li.appendChild(main);
+    li.appendChild(shop ? shopAct(item, buys, nm) : ownAct(item));
+    return li;
+  }
+
+  function shopAct(item, buys, nm) {
+    var box = h('div', { class: 'act' });
+    if (!S.buysReady) { box.appendChild(h('p', { class: 'small', text: 'Checking…' })); return box; }
+    var mine = null, others = [];
+    buys.forEach(function (b) { if (b.by === S.me) mine = b; else others.push(b); });
+    var busy = S.busy.has('buy:' + item.id), locked = busy || S.canWrite === false;
+    if (buys.length) {
+      box.appendChild(h('p', { class: 'status' }, checkIcon(), 'Bought by ' + names((mine ? ['you'] : []).concat(others.map(function (b) { return nameOf(b.by); })))));
+      others.forEach(function (b) { if (b.note) box.appendChild(h('p', { class: 'small' }, nameOf(b.by) + ': “' + String(b.note) + '”')); });
+      if (!item.removed && buys.some(function (b) { return num(b.at) && num(item.updatedAt) > num(b.at); })) box.appendChild(h('p', { class: 'warn', text: nm + ' changed this after it was bought.' }));
+    }
+    if (mine) {
+      var input = h('input', { type: 'text', id: 'bn-' + item.id, maxlength: '160', placeholder: 'Note for other shoppers', 'aria-label': 'Your note for other shoppers about ' + item.title, disabled: S.canWrite === false, autocomplete: 'off' });
+      input.value = typeof mine.note === 'string' ? mine.note : '';
+      input.addEventListener('change', function () { saveBuyNote(item, mine, input.value); });
+      input.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') input.blur(); });
+      box.appendChild(input);
+      box.appendChild(h('button', { type: 'button', class: 'link', id: 'undo-' + item.id, disabled: locked, onclick: function () { unbuy(item); } }, 'Undo my mark'));
+    } else if (!item.removed) {
+      box.appendChild(h('button', { type: 'button', class: buys.length ? 'btn ghost' : 'btn', id: 'buy-' + item.id, disabled: locked, onclick: function () { buy(item); } }, buys.length ? 'I bought one too' : 'Mark as bought'));
+    }
+    return box;
+  }
+
+  function ownAct(item) {
+    var box = h('div', { class: 'act' }), locked = S.canWrite === false || S.busy.has('rm:' + item.id);
+    if (S.removing === item.id) {
+      box.appendChild(h('p', { class: 'small', text: 'Take this off your list?' }));
+      box.appendChild(h('button', { type: 'button', class: 'btn', id: 'rm-' + item.id, disabled: locked, onclick: function () { removeItem(item); } }, 'Yes, remove it'));
+      box.appendChild(h('button', { type: 'button', class: 'btn ghost', id: 'edit-' + item.id, onclick: function () { S.removing = null; render(); } }, 'Keep it'));
+    } else {
+      box.appendChild(h('button', { type: 'button', class: 'btn ghost', id: 'edit-' + item.id, disabled: locked, onclick: function () { openEditor(item); } }, 'Edit'));
+      box.appendChild(h('button', { type: 'button', class: 'link danger', id: 'rm-' + item.id, disabled: locked, onclick: function () { S.removing = item.id; render(); } }, 'Remove'));
+    }
+    return box;
+  }
+
+  /* ---------- saving ---------- */
+
+  function buyPath(item) { return 'buys/' + item.id + '.' + S.me; }
+
+  async function buy(item) {
+    var k = 'buy:' + item.id;
+    if (!db || !S.me || S.mode !== 'shop' || item.owner === S.me || S.busy.has(k)) return;
+    var btn = $('buy-' + item.id), at = btn ? btn.getBoundingClientRect() : null;
+    S.busy.add(k); render();
+    try {
+      await db.doc(buyPath(item)).set({ item: item.id, owner: item.owner, by: S.me, note: '', at: Date.now() });
+      toast('Marked as bought. ' + nameOf(item.owner) + " won't see it.");
+      if (at && window.festiveBurst) window.festiveBurst(at.left + at.width / 2, at.top + at.height / 2);
+    } catch (e) { saveFailed(e); }
+    S.busy.delete(k); render();
+  }
+  async function unbuy(item) {
+    var k = 'buy:' + item.id;
+    if (!db || !S.me || S.mode !== 'shop' || S.busy.has(k)) return;
+    S.busy.add(k); render();
+    try { await db.doc(buyPath(item)).delete(); toast('Your mark is gone.'); } catch (e) { saveFailed(e); }
+    S.busy.delete(k); render();
+  }
+  async function saveBuyNote(item, mine, text) {
+    text = clean(text, 160);
+    if (!db || S.mode !== 'shop' || text === (typeof mine.note === 'string' ? mine.note : '')) return;
+    try { await db.doc(buyPath(item)).update({ note: text }); toast(text ? 'Note saved.' : 'Note cleared.'); } catch (e) { saveFailed(e); }
+  }
+  async function removeItem(item) {
+    var k = 'rm:' + item.id;
+    if (!db || S.mode !== 'own' || item.owner !== S.me || S.busy.has(k)) return;
+    S.busy.add(k); render();
+    try {
+      await db.doc('items/' + item.id).update({ removed: true, updatedAt: Date.now() });
+      toast('Taken off your list.');
+    } catch (e) { saveFailed(e); }
+    S.busy.delete(k); S.removing = null; render();
+  }
+
+  /* ---------- adding and editing your own things ---------- */
+
+  function openEditor(item, focusId) {
+    if (S.mode !== 'own' || S.owner !== S.me) return;
+    editing = item || null;
+    $('ed-h').textContent = item ? 'Edit this wish' : 'Add to your list';
+    $('ed-title').value = item ? String(item.title || '') : '';
+    $('ed-note').value = item ? String(item.note || '') : '';
+    $('ed-url').value = item ? String(item.url || '') : '';
+    $('ed-price').value = item ? String(item.price || '') : '';
+    $('ed-err').hidden = true;
+    $('ed-save').disabled = false;
+    showVeil('ed', focusId || 'ed-title');
+  }
+  function edError(msg, fieldId) {
+    var e = $('ed-err');
+    e.textContent = msg; e.hidden = false;
+    $(fieldId).focus();
+  }
+  async function saveItem(ev) {
+    ev.preventDefault();
+    if (!db || S.mode !== 'own' || S.owner !== S.me || $('ed-save').disabled) return;
+    var title = clean($('ed-title').value, 140), note = clean($('ed-note').value, 600, true), price = clean($('ed-price').value, 40);
+    var url = $('ed-url').value.trim();
+    if (!title) return edError('Give it a name first.', 'ed-title');
+    if (url && !/^[a-z][a-z0-9+.-]*:/i.test(url)) url = 'https://' + url;
+    if (url && !okUrl(url)) return edError('That link needs to start with https:// and have no spaces.', 'ed-url');
+    var now = Date.now(), target = editing;
+    $('ed-save').disabled = true; $('ed-err').hidden = true;
+    try {
+      if (target) {
+        var patch = { title: title, note: note, price: price, url: url, updatedAt: now };
+        if (url !== String(target.url || '')) patch.store = '';
+        await db.doc('items/' + target.id).update(patch);
+        toast('Saved.');
+      } else {
+        await db.collection('items').doc().set({ owner: S.me, title: title, note: note, price: price, url: url, store: '', img: '', order: now, removed: false, createdAt: now, updatedAt: now });
+        toast('Added to your list.');
+      }
+      closeVeil();
+    } catch (e) { saveFailed(e); }
+    $('ed-save').disabled = false;
+  }
+
+  /* ---------- settings ---------- */
+
+  function openSettings() {
+    if (!S.me || !S.fam) return;
+    $('set-link').value = location.origin + '/' + KEY + '/';
+    $('cp-old').value = ''; $('cp-new').value = ''; $('ap-name').value = '';
+    $('cp-err').hidden = true; $('ad-err').hidden = true;
+    $('set-keep').checked = kept();
+    S.confirm = null;
+    renderSettings(true);
+    showVeil('set', 'set-copy');
+  }
+  function renderSettings(fresh) {
+    var org = !!S.fam && S.fam.organizer === S.me;
+    $('set-admin').hidden = !org;
+    if (!org) return;
+    if (fresh) $('ft-title').value = S.fam.title;
+    var ul = $('set-people'), a = document.activeElement, keep = a && a.id && ul.contains(a) ? { id: a.id, v: a.value } : null;
+    ul.replaceChildren();
+    PEOPLE.forEach(function (p) {
+      var input = h('input', { type: 'text', id: 'pn-' + p.id, maxlength: '24', 'aria-label': 'Name for ' + p.name });
+      input.value = p.name;
+      input.addEventListener('change', function () { adminPerson({ op: 'rename', id: p.id, name: input.value }, 'Name saved.'); });
+      input.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); input.blur(); } });
+      var acts = h('div', { class: 'acts' }, h('span', { text: p.id === S.me ? 'You' : p.claimed ? 'Has a password' : "Hasn't signed in yet" }));
+      if (p.id !== S.me && S.confirm === 'rm:' + p.id) {
+        acts.appendChild(h('span', { text: 'Remove ' + p.name + ' and delete their list?' }));
+        acts.appendChild(h('button', { type: 'button', class: 'link danger', id: 'prm-' + p.id, onclick: function () { adminPerson({ op: 'remove', id: p.id }, p.name + ' was removed.'); } }, 'Yes, remove'));
+        acts.appendChild(h('button', { type: 'button', class: 'link', id: 'pkeep-' + p.id, onclick: function () { S.confirm = null; renderSettings(); } }, 'Keep'));
+      } else if (p.id !== S.me) {
+        if (p.claimed) acts.appendChild(h('button', { type: 'button', class: 'link', id: 'prs-' + p.id, onclick: function () { adminPerson({ op: 'reset', id: p.id }, p.name + ' can make a new password next time.'); } }, 'Reset password'));
+        if (PEOPLE.length > 2) acts.appendChild(h('button', { type: 'button', class: 'link danger', id: 'prm-' + p.id, onclick: function () { S.confirm = 'rm:' + p.id; renderSettings(); } }, 'Remove'));
+      }
+      ul.appendChild(h('li', null, input, acts));
+    });
+    var el = keep && $(keep.id);
+    if (el) { if (el.tagName === 'INPUT') el.value = keep.v; el.focus({ preventScroll: true }); }
+  }
+  function adminError(e) {
+    if (e && e.code === 'unauthenticated') { signOut('Please sign in again.'); return; }
+    var err = $('ad-err');
+    err.textContent = e && e.error === 'name' ? 'That name is empty or already used.'
+      : e && e.error === 'full' ? 'That is the most people one family can have.'
+      : e && e.error === 'title' ? 'Give the family a name first.'
+      : "That didn't save. Check your connection and try again.";
+    err.hidden = false;
+  }
+  async function adminPerson(body, done) {
+    $('ad-err').hidden = true;
+    try {
+      await db.send('api/admin/person', body);
+      S.confirm = null;
+      toast(done);
+      db.refresh();
+      return true;
+    } catch (e) {
+      adminError(e);
+      if (!$('set').hidden) renderSettings();   // puts a refused name back
+      return false;
+    }
+  }
+  async function addPerson(ev) {
+    ev.preventDefault();
+    var name = clean($('ap-name').value, 24);
+    if (!name) { adminError({ error: 'name' }); return; }
+    if (await adminPerson({ op: 'add', name: name }, name + ' was added.')) $('ap-name').value = '';
+  }
+  async function saveTitle(ev) {
+    ev.preventDefault();
+    $('ad-err').hidden = true;
+    try {
+      await db.send('api/admin/title', { title: clean($('ft-title').value, 40) });
+      toast('Family name saved.');
+      db.refresh();
+    } catch (e) { adminError(e); }
+  }
+  async function changePass(ev) {
+    ev.preventDefault();
+    var next = $('cp-new').value, err = $('cp-err');
+    err.hidden = true;
+    if (next.length < 4) { err.textContent = 'Use at least 4 characters for the new one.'; err.hidden = false; $('cp-new').focus(); return; }
+    $('cp-go').disabled = true;
+    try {
+      var r = await db.send('api/password', { old: $('cp-old').value, next: next });
+      remember(r.me, r.token, kept());
+      db.setToken(r.token);
+      $('cp-old').value = ''; $('cp-new').value = '';
+      toast('Password changed.');
+    } catch (e) {
+      if (e && e.code === 'unauthenticated') { signOut('Please sign in again.'); return; }
+      err.textContent = e && e.error === 'wrong' ? "The current password isn't right." : "That didn't save. Check your connection and try again.";
+      err.hidden = false;
+    }
+    $('cp-go').disabled = false;
+  }
+  function setKeep() {
+    var sv = saved(), keep = $('set-keep').checked;
+    if (!sv) return;
+    remember(sv.me, sv.token, keep);
+    toast(keep ? 'This device will keep you signed in.' : 'You will be asked for your password next time.');
+  }
+  async function copyLink() {
+    var input = $('set-link');
+    try { await navigator.clipboard.writeText(input.value); toast('Link copied.'); }
+    catch (e) { input.focus(); input.select(); toast('Press Ctrl or Command + C to copy.'); }
+  }
+
+  /* ---------- dialogs ---------- */
+
+  function showVeil(id, focusId) {
+    lastFocus = document.activeElement;
+    $('app').inert = true;
+    $(id).hidden = false;
+    var f = focusId && $(focusId);
+    if (f) f.focus();
+  }
+  function closeVeil() {
+    $('who').hidden = true; $('ed').hidden = true; $('set').hidden = true;
+    $('app').inert = false;
+    editing = null; S.picking = null; S.pickMode = null; S.confirm = null;
+    if (lastFocus && document.contains(lastFocus)) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    lastFocus = null;
+  }
+
+  function wire() {
+    $('me-set').addEventListener('click', openSettings);
+    $('me-out').addEventListener('click', function () { signOut(); });
+    $('who-pass').addEventListener('submit', submitPass);
+    $('pw-back').addEventListener('click', showNames);
+    $('cp-form').addEventListener('submit', changePass);
+    $('ft-form').addEventListener('submit', saveTitle);
+    $('ap-form').addEventListener('submit', addPerson);
+    $('set-copy').addEventListener('click', copyLink);
+    $('set-keep').addEventListener('change', setKeep);
+    $('back').addEventListener('click', leaveList);
+    $('ed-form').addEventListener('submit', saveItem);
+    document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeVeil); });
+    $('ed').addEventListener('mousedown', function (ev) { if (ev.target === $('ed')) closeVeil(); });
+    $('set').addEventListener('mousedown', function (ev) { if (ev.target === $('set')) closeVeil(); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && (!$('ed').hidden || !$('set').hidden)) closeVeil();
+    });
+  }
+
+  /* ---------- shared storage ---------- */
+
+  function onFamily(f) {
+    if (!f || !Array.isArray(f.people)) return;
+    S.fam = f; S.noFam = false;
+    PEOPLE = f.people.filter(function (p) { return p && typeof p.id === 'string' && typeof p.name === 'string'; });
+    WHO = {};
+    PEOPLE.forEach(function (p) { WHO[p.id] = p.name; });
+    // The server says who this device's sign-in belongs to. If a password was changed or reset, that is nobody.
+    if (S.me && f.me !== S.me) { signOut('Please sign in again.'); return; }
+    if (S.view === 'list' && !WHO[S.owner]) { leaveList(); return; }
+    if (S.picking && !WHO[S.picking]) showNames();
+    render();
+    if (!$('set').hidden) renderSettings();
+  }
+
+  async function connect(token) {
+    var api = window.claude && typeof window.claude.use === 'function' ? window.claude : null;
+    var slow = setTimeout(function () { if (!S.ready) { S.slow = true; render(); } }, 10000);
+    var store = null;
+    try { store = api ? await api.use('db') : null; } catch (e) { store = null; }
+    if (!store) { clearTimeout(slow); S.slow = false; S.noDb = true; render(); return; }
+    db = store;
+    db.setToken(token);
+    db.watch('api/family', onFamily, function () { S.noFam = true; closeVeil(); render(); });
+    db.collection('items').onSnapshot(function (snap) {
+      S.items = snap.docs.map(function (d) { var o = Object.assign({}, d.data()); o.id = d.id; return o; });
+      S.ready = true;
+      if (!snap.metadata || !snap.metadata.fromCache) { clearTimeout(slow); S.slow = false; }
+      render();
+    }, function () { clearTimeout(slow); S.slow = false; S.failed = true; render(); });
+    if (S.view === 'list' && S.mode === 'shop') watchBuys(S.owner);
+    render();
+    try {
+      var user = await api.use('user');
+      var can = user ? await user.can('data.write') : null;
+      if (can === true || can === false) { S.canWrite = can; render(); }
+    } catch (e) { /* not told: keep the controls and let a refused save decide */ }
+  }
+
+  function start() {
+    var sv = saved();
+    if (sv) S.me = sv.me;   // confirmed or thrown out as soon as the family loads
+    wire();
+    render();
+    if (!S.me) askWho();
+    connect(sv ? sv.token : null);
+  }
+  start();
+})();
+</script>
+</body>
+</html>

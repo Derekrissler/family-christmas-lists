@@ -1,0 +1,17 @@
+# Family and people data: never commit
+my-family/
+public/img/*
+!public/img/.gitkeep
+*.sql
+!schema.sql
+
+# Passwords and secrets
+OWNER-PASSWORD.txt
+.dev.vars
+.env
+.env.*
+
+# Local tooling
+node_modules/
+.wrangler/
+.DS_Store
