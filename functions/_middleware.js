@@ -72,7 +72,7 @@ export async function onRequest({ request, env }) {
   const parts = url.pathname.split('/');
   try {
     if (url.pathname === '/') return page(await env.ASSETS.fetch(new Request(new URL('/start/', url.origin), request)));
-    if (url.pathname === '/festive.css' || url.pathname === '/festive.js') return env.ASSETS.fetch(request);
+    if (url.pathname === '/festive.css' || url.pathname === '/festive.js' || url.pathname === '/favicon.svg') return env.ASSETS.fetch(request);
     if (url.pathname === '/admin' || url.pathname === '/admin/') return page(await env.ASSETS.fetch(new Request(new URL('/admin/', url.origin), request)));
     if (url.pathname === '/api/owner/stats') return await ownerStats(request, env);
     if (url.pathname === '/api/config') return json({ needsCode: !!env.SIGNUP_CODE });
